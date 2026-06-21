@@ -18,10 +18,10 @@ from pydantic_settings import BaseSettings
 class Settings(BaseSettings):
     """Central application settings loaded from environment variables."""
 
-    DATABASE_URL: str = "sqlite+aiosqlite:///./carbon_tracker.db"
-    OCR_SPACE_API_KEY: str = "K82833572988957"
-    CORS_ORIGINS: list[str] = ["http://localhost:5173"]
-    MONTHLY_EMISSION_CEILING: float = 200.0  # kg CO₂e per month
+    DATABASE_URL: str = ""  # Set via .env file
+    OCR_SPACE_API_KEY: str = ""  # Set via .env file
+    CORS_ORIGINS: list[str] = []  # Set via .env file
+    MONTHLY_EMISSION_CEILING: float = 200.0  # This is fine as a default
 
     model_config = {"env_file": ".env", "env_file_encoding": "utf-8"}
 
